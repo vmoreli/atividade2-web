@@ -13,11 +13,19 @@ export default function App() {
             Poções &amp; Soluções <span>· React</span>
           </div>
           <nav className="nav">
-            <a href="#" onClick={() => setPagina("loja")}>
+            <a
+              href="#"
+              className={pagina === "loja" ? "ativo" : ""}
+              onClick={() => setPagina("loja")}
+            >
               Loja
             </a>
-            <a href="#" onClick={() => setPagina("admin")}>
-              Administração
+            <a
+              href="#"
+              className={`nav-admin ${pagina === "admin" ? "ativo" : ""}`}
+              onClick={() => setPagina("admin")}
+            >
+              ⚙ Administração
             </a>
           </nav>
         </div>

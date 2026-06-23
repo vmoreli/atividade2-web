@@ -66,15 +66,46 @@ body {
   font-weight: normal;
 }
 
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
 .nav a {
   color: var(--cor-texto-suave);
   text-decoration: none;
-  margin-left: 20px;
-  transition: color 0.2s;
+  padding: 8px 14px;
+  border-radius: var(--raio);
+  transition: color 0.2s, background-color 0.2s, border-color 0.2s;
 }
 
 .nav a:hover {
   color: var(--cor-destaque);
+}
+
+/* Aba ativa: deixa claro em qual seção o usuário está */
+.nav a.ativo {
+  color: var(--cor-destaque);
+  background-color: var(--cor-superficie-2);
+}
+
+/* Administração destacada como botão, para o usuário encontrar as
+   funcionalidades de cadastro e remoção de poções. */
+.nav a.nav-admin {
+  border: 1px solid var(--cor-destaque-escuro);
+  color: var(--cor-destaque);
+  font-weight: 600;
+}
+
+.nav a.nav-admin:hover {
+  background-color: var(--cor-destaque);
+  color: #1a1410;
+}
+
+.nav a.nav-admin.ativo {
+  background-color: var(--cor-destaque);
+  color: #1a1410;
 }
 
 /* Seções genéricas */
