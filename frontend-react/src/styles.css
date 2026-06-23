@@ -1,0 +1,365 @@
+/* styles.css — tema escuro, compartilhado entre loja e admin */
+
+:root {
+  --cor-fundo: #14100c;
+  --cor-superficie: #1f1812;
+  --cor-superficie-2: #2a2017;
+  --cor-borda: #3a2e22;
+  --cor-texto: #ece3d4;
+  --cor-texto-suave: #b6a98f;
+  --cor-destaque: #e8c46a;
+  --cor-destaque-escuro: #b8923f;
+  --cor-perigo: #c0573f;
+
+  --raio: 10px;
+  --sombra: 0 6px 20px rgba(0, 0, 0, 0.45);
+
+  --fonte: "Gill Sans", "Gill Sans MT", Calibri, "Trebuchet MS", sans-serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--fonte);
+  background-color: var(--cor-fundo);
+  color: var(--cor-texto);
+  line-height: 1.6;
+}
+
+.container {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* Cabeçalho / navegação */
+.site-header {
+  background-color: var(--cor-superficie);
+  border-bottom: 1px solid var(--cor-borda);
+  padding: 18px 0;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.site-header .container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.logo {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: var(--cor-destaque);
+  letter-spacing: 0.5px;
+}
+
+.logo span {
+  color: var(--cor-texto-suave);
+  font-weight: normal;
+}
+
+.nav a {
+  color: var(--cor-texto-suave);
+  text-decoration: none;
+  margin-left: 20px;
+  transition: color 0.2s;
+}
+
+.nav a:hover {
+  color: var(--cor-destaque);
+}
+
+/* Seções genéricas */
+section {
+  padding: 56px 0;
+  border-bottom: 1px solid var(--cor-borda);
+}
+
+h1,
+h2,
+h3 {
+  color: var(--cor-destaque);
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+
+h1 {
+  font-size: 2.4rem;
+}
+h2 {
+  font-size: 1.8rem;
+}
+
+.subtitulo {
+  color: var(--cor-texto-suave);
+  max-width: 640px;
+}
+
+/* Hero */
+.hero {
+  text-align: center;
+  background: radial-gradient(
+    circle at top,
+    var(--cor-superficie-2),
+    var(--cor-fundo)
+  );
+}
+
+.hero .subtitulo {
+  margin: 0 auto;
+  font-size: 1.1rem;
+}
+
+/* Seção histórico */
+.historia-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+  margin-top: 24px;
+}
+
+.historia-grid img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-radius: var(--raio);
+  border: 1px solid var(--cor-borda);
+  filter: sepia(0.3) brightness(0.9);
+}
+
+/* Grade de produtos (cards) */
+.produtos-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 24px;
+  margin-top: 24px;
+}
+
+.card {
+  background-color: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+  overflow: hidden;
+  box-shadow: var(--sombra);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.15s, border-color 0.15s;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  border-color: var(--cor-destaque-escuro);
+}
+
+.card img {
+  width: 100%;
+  height: 220px;
+  /* contain + altura fixa: imagem inteira, área uniforme entre os cards */
+  object-fit: contain;
+  object-position: center;
+  background-color: var(--cor-superficie-2);
+  padding: 10px;
+}
+
+.card-corpo {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.card-corpo h3 {
+  margin-bottom: 8px;
+  font-size: 1.15rem;
+}
+
+.card-descricao {
+  color: var(--cor-texto-suave);
+  font-size: 0.92rem;
+  flex: 1; /* empurra preço e botão para a base do card */
+  margin-bottom: 16px;
+}
+
+.card-preco {
+  font-size: 1.25rem;
+  color: var(--cor-destaque);
+  font-weight: bold;
+  margin-bottom: 12px;
+}
+
+.card-preco small {
+  color: var(--cor-texto-suave);
+  font-weight: normal;
+  font-size: 0.75rem;
+}
+
+/* Botões */
+.btn {
+  font-family: var(--fonte);
+  font-size: 0.95rem;
+  border: none;
+  border-radius: var(--raio);
+  padding: 10px 16px;
+  cursor: pointer;
+  transition: background-color 0.2s, opacity 0.2s;
+}
+
+.btn-primario {
+  background-color: var(--cor-destaque);
+  color: #1a1410;
+  font-weight: bold;
+}
+
+.btn-primario:hover {
+  background-color: var(--cor-destaque-escuro);
+}
+
+.btn-perigo {
+  background-color: transparent;
+  color: var(--cor-perigo);
+  border: 1px solid var(--cor-perigo);
+}
+
+.btn-perigo:hover {
+  background-color: var(--cor-perigo);
+  color: #fff;
+}
+
+/* Estados de carregamento / vazio / erro */
+.aviso {
+  color: var(--cor-texto-suave);
+  padding: 24px;
+  text-align: center;
+  font-style: italic;
+}
+
+.aviso.erro {
+  color: var(--cor-perigo);
+  font-style: normal;
+}
+
+/* Formulário e tabela da administração */
+.form-card {
+  background-color: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+  padding: 24px;
+  max-width: 560px;
+}
+
+.campo {
+  margin-bottom: 16px;
+  display: flex;
+  flex-direction: column;
+}
+
+.campo label {
+  margin-bottom: 6px;
+  color: var(--cor-texto-suave);
+  font-size: 0.9rem;
+}
+
+.campo input,
+.campo textarea {
+  font-family: var(--fonte);
+  font-size: 1rem;
+  background-color: var(--cor-fundo);
+  color: var(--cor-texto);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+  padding: 10px 12px;
+}
+
+.campo input:focus,
+.campo textarea:focus {
+  outline: none;
+  border-color: var(--cor-destaque);
+}
+
+.campo textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+
+.tabela {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 24px;
+}
+
+.tabela th,
+.tabela td {
+  text-align: left;
+  padding: 12px;
+  border-bottom: 1px solid var(--cor-borda);
+  vertical-align: middle;
+}
+
+.tabela th {
+  color: var(--cor-destaque);
+  font-weight: 600;
+}
+
+.tabela img {
+  width: 48px;
+  height: 48px;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+.feedback {
+  margin-top: 16px;
+  padding: 12px;
+  border-radius: var(--raio);
+  display: none;
+}
+
+.feedback.sucesso {
+  display: block;
+  background-color: rgba(120, 180, 90, 0.15);
+  border: 1px solid #6fae4f;
+  color: #acd894;
+}
+
+.feedback.erro {
+  display: block;
+  background-color: rgba(192, 87, 63, 0.15);
+  border: 1px solid var(--cor-perigo);
+  color: #e09a86;
+}
+
+/* Rodapé */
+.site-footer {
+  background-color: var(--cor-superficie);
+  padding: 40px 0;
+  border-top: 1px solid var(--cor-borda);
+}
+
+.site-footer .container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 24px;
+}
+
+.site-footer h3 {
+  font-size: 1.1rem;
+}
+
+.site-footer p,
+.site-footer a {
+  color: var(--cor-texto-suave);
+  text-decoration: none;
+  font-size: 0.92rem;
+}
+
+.site-footer a:hover {
+  color: var(--cor-destaque);
+}

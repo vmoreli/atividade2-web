@@ -1,0 +1,19 @@
+# Dependências instaladas (recriadas com "npm install")
+node_modules/
+
+# Saída de build do front-end React
+dist/
+frontend-react/dist/
+
+# Logs
+*.log
+npm-debug.log*
+
+# Arquivos de sistema operacional / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Especificação do projeto
+P2_pratica_2.pdf
